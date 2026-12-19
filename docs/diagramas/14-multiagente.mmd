@@ -1,0 +1,7 @@
+flowchart LR
+  A["Agente PC A"] -->|mTLS / lote autenticado| HUB["Coletor central autorizado"]
+  B["Agente PC B"] -->|mTLS / lote autenticado| HUB
+  C["Agente PC C"] -->|mTLS / lote autenticado| HUB
+  HUB --> D["Persistência por dispositivo"]
+  D --> E["Correlação temporal e dashboard"]
+  F["Admin: pareamento, revogação"] --> HUB

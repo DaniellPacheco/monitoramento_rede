@@ -1,0 +1,11 @@
+flowchart TD
+  A["Executar teste de ferramenta"] --> B{"Resultado esperado?"}
+  B -- "Sim" --> C["Registrar versão, comando e resultado"]
+  C --> D{"Próximo teste?"}
+  D -- "Sim" --> A
+  D -- "Não" --> E["Ambiente validado"]
+  B -- "Não" --> F["Classificar: PATH, arquitetura, permissão, rede, restore ou runtime"]
+  F --> G{"Correção segura e autorizada?"}
+  G -- "Sim" --> H["Corrigir apenas componente afetado"]
+  H --> A
+  G -- "Não" --> I["Bloquear etapa, preservar log e pedir decisão"]

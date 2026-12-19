@@ -1,0 +1,15 @@
+flowchart TD
+  WIN["Windows compatível"] --> SDK[".NET SDK 10 + CLI"]
+  WIN --> NODE["Node 24 + npm"]
+  WIN --> WEB["WebView2 Evergreen"]
+  WIN --> GIT["Git for Windows"]
+  SDK --> NUGET["Restore NuGet com lockfiles"]
+  NUGET --> SVC["Windows Service + SQLite"]
+  NUGET --> WPF["WPF + SDK WebView2"]
+  NODE --> NPM["npm ci com package-lock"]
+  NPM --> FE["React + TypeScript + ECharts compilados"]
+  FE --> WPF
+  WEB --> WPF
+  SVC --> IPC["IPC named pipe"]
+  IPC --> WPF
+  GIT --> MANIFEST["Manifestos e versões no repositório"]

@@ -1,0 +1,17 @@
+erDiagram
+  DEVICES ||--o{ COLLECTOR_SESSIONS : inicia
+  DEVICES ||--o{ NETWORK_PROFILES : conhece
+  COLLECTOR_SESSIONS ||--o{ NETWORK_EPOCHS : segmenta
+  NETWORK_PROFILES ||--o{ NETWORK_EPOCHS : contextualiza
+  DEVICES ||--o{ INTERFACES : possui
+  INTERFACES ||--o{ INTERFACE_SAMPLES : mede
+  NETWORK_EPOCHS ||--o{ PROBE_SAMPLES : observa
+  TARGETS ||--o{ PROBE_SAMPLES : recebe
+  NETWORK_EPOCHS ||--o{ TEST_RUNS : executa
+  TEST_RUNS ||--o{ TEST_INTERVALS : divide
+  NETWORK_EPOCHS ||--o{ ROUTE_RUNS : investiga
+  ROUTE_RUNS ||--o{ ROUTE_HOPS : contem
+  DEVICES ||--o{ APP_SESSIONS : registra
+  APP_SESSIONS ||--o{ APP_SESSION_EVENTS : possui
+  NETWORK_EPOCHS ||--o{ INCIDENTS : apresenta
+  INCIDENTS ||--o{ INCIDENT_EVIDENCE : suporta

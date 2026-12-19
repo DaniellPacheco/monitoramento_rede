@@ -1,0 +1,39 @@
+# Caches, saídas e artefatos locais
+/work/
+/outputs/
+/artifacts/
+/release/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.cache/
+**/.vs/
+TestResults/
+
+# Configuração local e dados que não devem ser publicados
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.log
+*.log.txt
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+webview2-profile/
+webview-data/
+relatorio-ambiente.json
+relatorio-interface.json
+
+# Sistemas operacionais
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,14 @@
+flowchart TD
+  A["Janela temporal sincronizada"] --> B{"Dados válidos e cobertura suficiente?"}
+  B -- "Não" --> C["Hipótese inconclusiva + dados faltantes"]
+  B -- "Sim" --> D["Avaliar regras locais, WAN, destino, aplicação"]
+  D --> E["Gerar hipóteses e evidências favoráveis"]
+  E --> F["Identificar contraevidências e fatores de confusão"]
+  F --> G{"Evidência independente corrobora?"}
+  G -- "Sim" --> H["Aumentar confiança conforme regra"]
+  G -- "Não" --> I["Manter baixa/moderada ou inconclusiva"]
+  H --> J["Classificar severidade e escopo"]
+  I --> J
+  C --> J
+  J --> K["Vincular ao incidente e sugerir próximo teste"]
+  K --> L["Salvar versão da regra, janela e referências às amostras"]

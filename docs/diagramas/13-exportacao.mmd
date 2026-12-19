@@ -1,0 +1,10 @@
+flowchart TD
+  A["Selecionar período, filtros e formatos"] --> B["Prévia: métricas, contexto e campos sensíveis"]
+  B --> C{"Usuário confirma anonimização e exportação?"}
+  C -- "Não" --> D["Cancelar sem gerar arquivo"]
+  C -- "Sim" --> E["Fixar snapshot consistente"]
+  E --> F["Gerar PDF / CSV / JSON"]
+  F --> G["Aplicar sanitização e manifesto SHA-256"]
+  G --> H{"Validação concluída?"}
+  H -- "Não" --> I["Reportar erro, sem publicar arquivo inválido"]
+  H -- "Sim" --> J["Salvar no destino escolhido e apresentar resultado"]

@@ -1,0 +1,22 @@
+flowchart TD
+  A["Nova rodada de observação"] --> B{"Interface ativa e coleta saudável?"}
+  B -- "Não" --> C["Evento local ou lacuna de coleta"]
+  B -- "Sim" --> D{"Gateway responde ou há evidência local alternativa?"}
+  D -- "Não" --> E{"Destinos externos respondem?"}
+  E -- "Sim" --> F["Gateway pode não responder ICMP: manter observação"]
+  E -- "Não" --> G["Suspeita local / gateway; confirmar por outro dispositivo"]
+  D -- "Sim" --> H{"Múltiplos destinos independentes falham?"}
+  H -- "Sim" --> I["Confirmar TCP/HTTPS e estado de interface"]
+  I --> J{"Falha corroborada?"}
+  J -- "Sim" --> K["Incidente de conectividade externa provável"]
+  J -- "Não" --> L["Sinal ICMP isolado / inconclusivo"]
+  H -- "Não" --> M{"Um destino específico degrada?"}
+  M -- "Sim" --> N["Analisar destino e rota; manter demais como controle"]
+  M -- "Não" --> O["Conectividade normal nos alvos observados"]
+  C --> P["Persistir evidência"]
+  F --> P
+  G --> P
+  K --> P
+  L --> P
+  N --> P
+  O --> P

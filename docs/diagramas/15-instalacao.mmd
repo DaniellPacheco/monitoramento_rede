@@ -1,0 +1,17 @@
+flowchart TD
+  A(["Aprovar preparação de ambiente"]) --> B["Inventário somente leitura"]
+  B --> C{"Windows, arquitetura, espaço e permissões compatíveis?"}
+  C -- "Não" --> D["Relatar bloqueio e solicitar decisão"]
+  C -- "Sim" --> E["Validar fontes, versões e instaladores"]
+  E --> F["Instalar/reutilizar .NET SDK"]
+  F --> G["Validar dotnet e templates"]
+  G --> H["Instalar/reutilizar Git"]
+  H --> I["Instalar/reutilizar Node.js e npm"]
+  I --> J["Verificar WebView2; instalar se ausente"]
+  J --> K["Validar PATH e registrar inventário final"]
+  K --> L["Testar restore/build em sandbox temporária"]
+  L --> M{"Todos os critérios passaram?"}
+  M -- "Não" --> N["Diagnosticar e corrigir apenas etapa afetada"]
+  N --> K
+  M -- "Sim" --> O["Congelar manifesto e aprovar ambiente"]
+  O --> P(["Liberar etapa de provas técnicas do projeto"])

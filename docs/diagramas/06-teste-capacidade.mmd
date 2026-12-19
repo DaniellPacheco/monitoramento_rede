@@ -1,0 +1,18 @@
+flowchart TD
+  A(["Usuário solicita teste"]) --> B["Selecionar modo, destino, duração e orçamento"]
+  B --> C["Validar endpoint, rede, autorização e espaço"]
+  C --> D{"Condições e orçamento válidos?"}
+  D -- "Não" --> E["Recusar com motivo e alternativas"]
+  D -- "Sim" --> F{"Steam ou tráfego concorrente elevado?"}
+  F -- "Sim" --> G["Adiar ou pedir autorização para teste interferente"]
+  G --> H{"Usuário autoriza?"}
+  H -- "Não" --> E
+  H -- "Sim" --> I["Registrar interferência e baseline"]
+  F -- "Não" --> I
+  I --> J["Executar teste isolado e monitorar recursos"]
+  J --> K{"Cancelado, erro ou limite atingido?"}
+  K -- "Sim" --> L["Parar transferência e registrar parcial"]
+  K -- "Não" --> M["Calcular taxa útil, latência e estabilidade"]
+  L --> N["Persistir método, dados e contexto"]
+  M --> N
+  N --> O["Exibir resultado com qualidade e comparabilidade"]

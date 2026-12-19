@@ -1,0 +1,14 @@
+flowchart TD
+  A["Destino selecionado ou incidente"] --> B{"Destino sondável e cooldown disponível?"}
+  B -- "Não" --> C["Marcar não executado e explicar"]
+  B -- "Sim" --> D["Executar rota limitada IPv4 ou IPv6"]
+  D --> E["Registrar saltos, RTT, não respostas e destino"]
+  E --> F{"Destino final respondeu?"}
+  F -- "Não" --> G["Resultado incompleto; combinar TCP/HTTPS"]
+  F -- "Sim" --> H["Comparar com histórico equivalente"]
+  H --> I{"Anomalia persiste até o destino?"}
+  I -- "Não" --> J["Sem evidência de perda de trânsito no teste"]
+  I -- "Sim" --> K["Suspeita de degradação de caminho"]
+  G --> L["Armazenar rota e limitações"]
+  J --> L
+  K --> L

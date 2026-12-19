@@ -1,0 +1,26 @@
+flowchart TD
+  A["Sessão iniciada ou atividade Steam detectada"] --> B["Identificar fontes, cobertura e contexto"]
+  B --> C{"Transferência atribuível ou sessão confirmada?"}
+  C -- "Não" --> D["Observar; atribuição desconhecida"]
+  C -- "Sim" --> E["Registrar rede, disco, CPU, conexões e sondas"]
+  E --> F{"Queda de transferência persistente?"}
+  F -- "Não" --> G["Continuar sessão"]
+  G --> E
+  F -- "Sim" --> H{"Pausa ou etapa de instalação confirmada?"}
+  H -- "Sim" --> I["Registrar atividade esperada, sem falha de rede"]
+  H -- "Não" --> J{"Disco ou CPU saturados e correlacionados?"}
+  J -- "Sim" --> K["Gargalo de processamento/armazenamento provável"]
+  J -- "Não" --> L{"Alvos externos também degradados?"}
+  L -- "Sim" --> M["Investigar LAN e conectividade externa"]
+  L -- "Não" --> N{"Só destino Steam apresenta evidência anômala?"}
+  N -- "Sim" --> O["Suspeita de rota/CDN específica"]
+  N -- "Não" --> P["Causa inconclusiva; solicitar teste comparativo"]
+  I --> Q["Persistir incidente ou evento com evidências"]
+  K --> Q
+  M --> Q
+  O --> Q
+  P --> Q
+  D --> E
+  Q --> R{"Sessão terminou?"}
+  R -- "Não" --> E
+  R -- "Sim" --> S["Resumo comparativo e histórico"]

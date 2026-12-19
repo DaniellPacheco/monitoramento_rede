@@ -1,0 +1,16 @@
+flowchart TD
+  A["Tick monotônico do agendador"] --> B["Selecionar coletores devidos"]
+  B --> C["Coletar com timeout e cancelamento"]
+  C --> D{"Amostra válida?"}
+  D -- "Sim" --> E["Normalizar unidades, origem e qualidade"]
+  D -- "Não" --> F["Gerar estado de erro, timeout ou indisponível"]
+  E --> G["Fila limitada, sequência e época de rede"]
+  F --> G
+  G --> H["Persistir em lote transacional"]
+  H --> I{"Persistência OK?"}
+  I -- "Não" --> J["Retentativa limitada / registrar perda de amostras"]
+  I -- "Sim" --> K["Atualizar agregados e janela de regras"]
+  K --> L["Publicar atualização e incidente"]
+  J --> M["Expor saúde degradada"]
+  L --> A
+  M --> A

@@ -1,0 +1,18 @@
+flowchart TD
+  A(["Normal"]) --> B{"Anomalia candidata?"}
+  B -- "Não" --> A
+  B -- "Sim" --> C["CANDIDATE: acumular evidências"]
+  C --> D{"Critério de persistência atingido?"}
+  D -- "Não" --> X{"Anomalia ainda presente?"}
+  X -- "Sim" --> C
+  X -- "Não" --> A
+  D -- "Sim" --> E["OPEN: registrar impacto e hipóteses"]
+  E --> F{"Janela saudável?"}
+  F -- "Não" --> E
+  F -- "Sim" --> G["RECOVERING"]
+  G --> H{"Recuperação confirmada?"}
+  H -- "Não" --> Y{"Voltou a falhar?"}
+  Y -- "Sim" --> E
+  Y -- "Não" --> G
+  H -- "Sim" --> I["CLOSED: fixar evidências e duração observada"]
+  I --> A

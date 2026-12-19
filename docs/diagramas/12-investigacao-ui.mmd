@@ -1,0 +1,11 @@
+flowchart TD
+  A["Dashboard: lentidão ou alerta"] --> B["Selecionar incidente e instante"]
+  B --> C["Visualizar gráficos sincronizados"]
+  C --> D["Ler hipóteses, evidências e qualidade"]
+  D --> E{"É preciso confirmar?"}
+  E -- "Sim" --> F["Selecionar teste recomendado"]
+  F --> G["Revisar consumo, contexto e autorização"]
+  G --> H["Executar e anexar resultado ao incidente"]
+  H --> C
+  E -- "Não" --> I["Revisar relatório e dados brutos"]
+  I --> J["Exportar evidências ou manter histórico"]

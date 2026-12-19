@@ -1,0 +1,11 @@
+flowchart TD
+  PC["Computador monitorado"] --> NIC["Ethernet ou Wi-Fi"]
+  NIC --> GW["Gateway local / modem ou roteador"]
+  GW --> ISP["Rede de acesso da operadora"]
+  ISP --> TRANSIT["Interconexão / trânsito"]
+  TRANSIT --> CDN["CDN / servidor Steam"]
+  ISP --> EXT["Destinos externos independentes"]
+  PC -. "CPU, disco, processos, adaptador" .-> A["Agente local"]
+  A -. "Sondas leves e medições" .-> GW
+  A -. "Sondas autorizadas" .-> EXT
+  A -. "Conexões observadas" .-> CDN

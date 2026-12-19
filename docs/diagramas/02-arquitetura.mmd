@@ -1,0 +1,17 @@
+flowchart TD
+  UI["Interface desktop: React / WebView2"] --> BR["Host desktop e bridge tipada"]
+  BR --> IPC["API local IPC / named pipe"]
+  IPC --> APP["Casos de uso"]
+  APP --> DOM["Domínio: métricas, sessão, incidentes"]
+  SVC["Windows Service"] --> SCH["Agendador e orçamentos"]
+  SCH --> COL["Coletores passivos"]
+  SCH --> PRB["Sondas e testes ativos"]
+  COL --> Q["Fila limitada / normalização"]
+  PRB --> Q
+  Q --> STORE["Persistência SQLite"]
+  Q --> ENG["Motor de regras"]
+  ENG --> STORE
+  APP --> STORE
+  APP --> EXP["Exportação"]
+  COL --> OS["APIs Windows e metadados Steam"]
+  PRB --> NET["Gateway / destinos autorizados"]

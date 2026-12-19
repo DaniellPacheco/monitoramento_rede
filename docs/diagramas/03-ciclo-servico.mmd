@@ -1,0 +1,18 @@
+flowchart TD
+  A(["Inicialização do Windows"]) --> B["Iniciar serviço"]
+  B --> C["Carregar configuração e abrir banco"]
+  C --> D{"Configuração e banco válidos?"}
+  D -- "Não" --> E["Registrar erro e operar em modo degradado"]
+  E --> F["Tentar recuperação limitada / informar UI"]
+  F --> C
+  D -- "Sim" --> G["Detectar interfaces, rota e permissões"]
+  G --> H["Criar sessão do coletor e perfis de rede"]
+  H --> I["Iniciar coletores e sondas leves"]
+  I --> J{"Rede ou ambiente mudou?"}
+  J -- "Sim" --> K["Fechar época de rede, marcar lacuna e redescobrir"]
+  K --> G
+  J -- "Não" --> L["Normalizar, persistir e avaliar regras"]
+  L --> M{"Parada solicitada?"}
+  M -- "Não" --> J
+  M -- "Sim" --> N["Cancelar testes, drenar fila e fechar banco"]
+  N --> O(["Serviço parado"])
